@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDG 5 | Jonah Rose</title>
+    <style>
+        :root {
+            --blue: #1a47a3;
+            --red: #d9232e;
+            --glass: rgba(255, 255, 255, 0.8);
+            --text: #1d1d1f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+            background: #f5f5f7;
+            color: var(--text);
+            overflow-x: hidden;
+            background: 
+                radial-gradient(at 0% 0%, rgba(26, 71, 163, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(217, 35, 46, 0.1) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+
+        /* Schwebende Navigation */
+        nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 8px;
+            border-radius: 40px;
+            display: flex;
+            gap: 5px;
+            z-index: 1000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav button.active { background: white; color: black; }
+
+        /* Content Styles */
+        main { padding: 40px 20px 120px; max-width: 900px; margin: 0 auto; }
+
+        section { display: none; animation: fadeIn 0.6s ease-out forwards; }
+        section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Bereich */
+        .hero { text-align: center; padding: 60px 0; }
+        .hero h1 { 
+            font-size: clamp(80px, 20vw, 160px); 
+            line-height: 0.8; 
+            font-weight: 900; 
+            letter-spacing: -0.05em;
+            background: linear-gradient(to bottom, var(--blue), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 24px; font-weight: 500; margin-top: 10px; color: #86868b; }
+
+        /* Bild-Vorschau & Download */
+        .preview-container {
+            background: var(--glass);
+            padding: 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.5);
+            margin: 40px 0;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+
+        .plakat-thumb {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            text-decoration: none;
+            padding: 20px 40px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .download-btn:active { transform: scale(0.95); }
+
+        /* Text Karten */
+        .card {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(20px);
+            margin-bottom: 20px;
+        }
+
+        h2 { font-size: 32px; margin-bottom: 20px; font-weight: 800; }
+        .card p { font-size: 18px; line-height: 1.6; color: #424245; margin-bottom: 20px; }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #86868b;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+<body>
+
+<main>
+    <section id="home" class="active">
+        <div class="hero">
+            <h1>SDG 5</h1>
+            <p>Jonah Rose</p>
+        </div>
+
+        <div class="preview-container">
+            <img src="plakat.png" alt="Vorschau Plakat" class="plakat-thumb">
+            <p style="font-size: 14px; margin-bottom: 15px;">digitalisierte Version des Plakates herunterladen</p>
+            <a href="plakat.png" download="JonahRose_SDG5_Plakat.png" class="download-btn">
+                PNG herunterladen
+            </a>
+        </div>
+    </section>
+
+    <section id="design">
+        <div class="card">
+            <h2 style="color: var(--blue);">Design</h2>
+            <p>Dieses Design ist das Ergebnis eines intensiven Gestaltungsprozesses. Mein Fokus lag darauf, ein Plakat zu kreieren, dessen visuelle Anziehungskraft primär auf der Typografie basiert. Dabei wollte ich die enorme Ausdruckskraft von Schrift als zentrales Gestaltungselement nutzen. Die aggressive, expressive Formsprache des Wortes „EQUALITY“ verdeutlicht die Dringlichkeit der Thematik und dient als klarer Appell an die Gesellschaft.</p>
+            <p>Parallel zum Streben nach Gleichheit steht die Bedeutung der Individualität und persönlichen Differenzierung. Um diesen Aspekt zu betonen, habe ich dem dominanten Hauptschriftzug eine feine, aber ausdrucksstarke Schreibschrift für den Zusatz „lgbtiq+“ gegenübergestellt. Dieser bewusste typografische Kontrast visualisiert die Einzigartigkeit und Vielfalt des Individuums innerhalb der Bewegung.</p>
+        </div>
+    </section>
+
+    <section id="bedeutung">
+        <div class="card">
+            <h2 style="color: var(--red);">Bedeutung</h2>
+            <p>Dieses Werk setzt sich mit dem UN-Nachhaltigkeitsziel 5 (Geschlechtergerechtigkeit) auseinander, welches die Beseitigung jeglicher Diskriminierung aufgrund des Geschlechts fordert. Der Begriff „EQUALITY“ markiert dabei das fundamentale Ziel: die Schaffung rechtlicher und gesellschaftlicher Strukturen, die jedem Menschen – unabhängig vom Geschlecht – die gleichen Chancen und Rechte garantieren.</p>
+            <p>Um dieses Ziel jedoch konsequent zu Ende zu denken, muss der Fokus über binäre Geschlechterrollen hinausgehen. Hier setzt der Begriff „LGBTIQ+“ an. Er repräsentiert die Vielfalt menschlicher Identitäten und Orientierungen und erinnert daran, dass echte Gerechtigkeit im Sinne der Nachhaltigkeitsziele nur erreicht wird, wenn niemand zurückgelassen wird („Leave No One Behind“).</p>
+            <p>Das Plakat verdeutlicht, dass globale Gleichstellung („EQUALITY“) und die Anerkennung individueller Identität („LGBTIQ+“) untrennbar miteinander verwoben sind: Erst ein stabiles System der Gleichberechtigung ermöglicht den sicheren Raum, in dem persönliche Einzigartigkeit frei gelebt werden kann.</p>
+        </div>
+    </section>
+
+    <footer>
+        Das Plakat wurde nach der handwerklichen Erstellung mithilfe von Künstlicher Intelligenz digitalisiert.
+    </footer>
+</main>
+
+<nav>
+    <button class="active" onclick="show('home', this)">Start</button>
+    <button onclick="show('design', this)">Design</button>
+    <button onclick="show('bedeutung', this)">Bedeutung</button>
+</nav>
+
+<script>
+    function show(id, btn) {
+        // Alle Sektionen verstecken
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        // Alle Buttons zurücksetzen
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        
+        // Gewünschte Sektion und Button aktivieren
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
+
