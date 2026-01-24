@@ -1,0 +1,423 @@
+:root {
+    /* --- M3 Expressive Tokens --- */
+
+    /* Color: Vibrant & Nuanced */
+    --sys-color-surface-0: #000000;
+    --sys-color-surface-1: #121212;
+    --sys-color-surface-2: #1E1E1E;
+    --sys-color-surface-3: #2d2d2d;
+    --sys-color-surface-4: #333333;
+
+    --sys-color-primary: #ff4057;
+    /* Vibrant Red */
+    --sys-color-on-primary: #ffffff;
+    --sys-color-secondary: #4d8aff;
+    /* Vibrant Blue */
+    --sys-color-tertiary: #d0bcff;
+    --sys-color-text-primary: #fdfdfd;
+    --sys-color-text-secondary: #e0e0e0;
+
+    /* Shape: 35 Shapes Library Philosophy */
+    --sys-shape-full: 9999px;
+    --sys-shape-large: 28px;
+    --sys-shape-medium: 16px;
+    --sys-shape-asym-1: 32px 8px 32px 8px;
+    /* Classic leaf shape */
+    --sys-shape-asym-2: 8px 32px 8px 32px;
+    --sys-shape-hero: 48px 48px 4px 48px;
+
+    /* Motion: Spring Physics */
+    --sys-motion-spring-bouncy: cubic-bezier(0.175, 0.885, 0.32, 1.4);
+    /* Excessive bounce */
+    --sys-motion-spring-smooth: cubic-bezier(0.4, 0.0, 0.2, 1);
+    --sys-motion-duration: 0.6s;
+
+    /* Type */
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+a,
+button,
+.btn-large,
+.btn-small {
+    cursor: pointer;
+}
+
+body {
+    background-color: var(--sys-color-surface-0);
+    color: var(--sys-color-text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+/* Background - Deep Surface Tones instead of generic blobs */
+.background-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    background: radial-gradient(circle at 10% 20%, var(--sys-color-surface-2), var(--sys-color-surface-0) 60%);
+}
+
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+}
+
+/* --- Component: Floating Toolbar (Navigation) --- */
+/* Replacing Glass Header with Floating Pill */
+.glass-header {
+    background: transparent;
+    backdrop-filter: none;
+    border: none;
+    position: fixed;
+    top: 24px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 1000;
+    pointer-events: none;
+    /* Let clicks pass through outside the pill */
+}
+
+nav {
+    pointer-events: auto;
+    background: var(--sys-color-surface-3);
+    padding: 12px 32px;
+    border-radius: var(--sys-shape-full);
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform var(--sys-motion-duration) var(--sys-motion-spring-bouncy);
+}
+
+nav:hover {
+    transform: scale(1.02);
+}
+
+.logo a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--sys-color-text-primary);
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+    /* Button Group style */
+    list-style: none;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--sys-color-text-secondary);
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--sys-shape-full);
+    transition: all 0.3s var(--sys-motion-spring-smooth);
+    background: transparent;
+    font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--sys-color-text-primary);
+}
+
+/* Active State indicator - M3 Pill style */
+.nav-links a.active {
+    background: var(--sys-color-surface-4);
+    color: var(--sys-color-text-primary);
+    font-weight: 700;
+}
+
+/* Download Button in Nav - Specialized Action */
+.nav-links .btn-small {
+    background: var(--sys-color-primary) !important;
+    color: var(--sys-color-on-primary) !important;
+    padding: 8px 24px !important;
+}
+
+.nav-links .btn-small:hover {
+    background: #ff5c70 !important;
+    box-shadow: 0 4px 12px rgba(255, 64, 87, 0.4);
+}
+
+
+/* --- Component: Expressive Hero Layout --- */
+main {
+    padding-top: 140px;
+    /* Space for toolbar */
+    max-width: 1400px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.hero-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    padding: 0 5%;
+    min-height: 80vh;
+}
+
+/* Strategy: Content Containment */
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+    max-width: 600px;
+    /* No visual container for text, but layout container */
+}
+
+h1 {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.85;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    color: var(--sys-color-text-primary);
+}
+
+.highlight {
+    color: var(--sys-color-primary);
+    -webkit-text-stroke: 0;
+    /* Removed outdated kinetic stroke for cleaner M3 bold look */
+    position: relative;
+    display: inline-block;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--sys-color-text-secondary);
+    margin-bottom: 24px;
+    font-weight: 300;
+    max-width: 80%;
+}
+
+.author {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--sys-color-tertiary);
+    font-weight: 700;
+}
+
+/* --- Component: Distinct Content Containers (Cards) --- */
+.content-section {
+    padding: 64px 5%;
+    display: flex;
+    justify-content: center;
+}
+
+/* The M3 Expressive Card */
+.glass-card {
+    background: var(--sys-color-surface-2);
+    /* Shape Variety: Asymmetric Corners */
+    border-radius: var(--sys-shape-asym-1);
+    padding: 64px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: none;
+    /* Removing glass for Solid Surface Tone */
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+    transition: all 0.5s var(--sys-motion-spring-bouncy);
+    max-width: 900px;
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-radius: var(--sys-shape-asym-2);
+    /* Shape Morphing on Hover */
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.3);
+    background: var(--sys-color-surface-3);
+}
+
+.text-content h2 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    margin-bottom: 32px;
+    color: var(--sys-color-secondary);
+    text-transform: uppercase;
+}
+
+.text-content p {
+    font-size: 1.125rem;
+    color: var(--sys-color-text-secondary);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+/* Poster Container as a "Hero Moment" */
+.poster-container {
+    background: var(--sys-color-surface-1);
+    padding: 24px;
+    border-radius: var(--sys-shape-hero);
+    /* Hero Shape */
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+    transform-style: preserve-3d;
+}
+
+.poster-img {
+    border-radius: 4px;
+    /* Slight rounding on the image itself */
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* --- Download Page Specifics --- */
+.download-card {
+    text-align: center;
+    background: linear-gradient(135deg, var(--sys-color-surface-2), var(--sys-color-surface-1));
+    border-radius: 48px;
+}
+
+.preview-container {
+    margin: 48px 0;
+    perspective: 800px;
+}
+
+.preview-img {
+    border-radius: 16px;
+    transform: rotateY(-10deg) rotateX(5deg);
+    box-shadow: -20px 20px 40px rgba(0, 0, 0, 0.4);
+    transition: transform 1s var(--sys-motion-spring-bouncy);
+}
+
+.download-card:hover .preview-img {
+    transform: rotateY(0deg) rotateX(0deg) scale(1.1);
+}
+
+/* --- Buttons (Extended FAB Style) --- */
+.btn-large {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--sys-color-primary);
+    color: var(--sys-color-on-primary);
+    padding: 16px 32px;
+    border-radius: var(--sys-shape-medium);
+    /* Breaking full roundness for 'Expressive' blockiness sometimes, but let's stick to M3 specs which creates variety */
+    border-radius: 20px;
+    /* M3 Container shape */
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s var(--sys-motion-spring-bouncy);
+    box-shadow: 0 8px 16px rgba(255, 64, 87, 0.3);
+}
+
+.btn-large:hover {
+    transform: scale(1.1);
+    background: #ff5c70;
+    border-radius: 32px;
+    /* Shape Morph */
+    box-shadow: 0 16px 32px rgba(255, 64, 87, 0.5);
+}
+
+/* Animations */
+.fade-in {
+    animation: springUp 1s var(--sys-motion-spring-bouncy) forwards;
+    opacity: 0;
+}
+
+.scale-in {
+    animation: springPop 0.8s var(--sys-motion-spring-bouncy) forwards;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+@keyframes springUp {
+    0% {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes springPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    /* Glass Header/Toolbar needs to adapt on mobile */
+    .glass-header {
+        top: auto;
+        bottom: 24px;
+        /* Bottom Nav Bar style for mobile M3 */
+    }
+
+    nav {
+        padding: 12px 24px;
+        width: 90%;
+        justify-content: space-around;
+    }
+
+    .logo {
+        display: none;
+        /* Hide logo in bottom bar to save space */
+    }
+
+    main {
+        padding-top: 40px;
+        padding-bottom: 120px;
+        /* Space for bottom bar */
+    }
+
+    .hero-section {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 4rem;
+    }
+
+    .glass-card {
+        padding: 32px;
+        border-radius: 24px;
+    }
+}
